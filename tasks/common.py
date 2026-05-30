@@ -43,6 +43,8 @@ class Task:
 
     def __getitem__(self, index: int):
         assert isinstance(index, int), f"Index must be an integer, got {type(index)}"
+        length = len(self)
+        assert 0 <= index < length, f"Index {index} out of range for task slice of length {length}"
         physical_index = self.start + index * self.step
         conversation = self.get_example(physical_index)
         return conversation
